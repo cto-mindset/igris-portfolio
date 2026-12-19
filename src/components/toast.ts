@@ -1,0 +1,9 @@
+import { createContext, useContext } from 'react'
+
+export type ToastApi = { show: (message: string) => void }
+
+export const ToastContext = createContext<ToastApi>({ show: () => {} })
+
+export function useToast(): ToastApi {
+  return useContext(ToastContext)
+}
